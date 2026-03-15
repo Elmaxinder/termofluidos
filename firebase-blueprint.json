@@ -1,0 +1,44 @@
+{
+  "entities": {
+    "UserProgress": {
+      "title": "User Progress",
+      "description": "Tracks the progress of a user in a specific topic and level.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "The unique identifier of the user."
+        },
+        "topic": {
+          "type": "string",
+          "enum": ["thermodynamics", "thermofluids"],
+          "description": "The topic of the quiz."
+        },
+        "level": {
+          "type": "integer",
+          "description": "The difficulty level (1-15)."
+        },
+        "highestPercentage": {
+          "type": "number",
+          "description": "The highest score achieved in this level."
+        },
+        "completed": {
+          "type": "boolean",
+          "description": "Whether the level is considered completed (>= 80%)."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "The last time this progress was updated."
+        }
+      },
+      "required": ["uid", "topic", "level", "highestPercentage", "completed", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/progress/{progressId}": {
+      "schema": "UserProgress",
+      "description": "Collection of user progress records."
+    }
+  }
+}
